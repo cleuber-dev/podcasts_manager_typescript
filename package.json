@@ -4,16 +4,17 @@
   "description": "Projeto que gerencia e organiza podcasts",
   "main": "index.js",
   "scripts": {
-    "start_dev": "tsx src/index.ts",
-    "start_watch": "tsx watch src/index.ts",
+    "start_dev": "tsx --env-file=.env src/index.ts",
+    "start_watch": "tsx --env-file=.env watch src/index.ts",
     "dist": "tsup src",
-    "start_dist": "npm run dist && node/index.js"
+    "start_dist": "npm run dist && --env-file=.env node/index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "devDependencies": {
+    "@types/node": "^25.9.1",
     "tsup": "^8.5.1",
     "tsx": "^4.22.3",
     "typescript": "^6.0.3"
