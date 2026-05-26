@@ -1,0 +1,21 @@
+{
+  "name": "nodejs_podcast_gerenciador",
+  "version": "1.0.0",
+  "description": "Projeto que gerencia e organiza podcasts",
+  "main": "index.js",
+  "scripts": {
+    "start_dev": "tsx src/index.ts",
+    "start_watch": "tsx watch src/index.ts",
+    "dist": "tsup src",
+    "start_dist": "npm run dist && node/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "tsup": "^8.5.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3"
+  }
+}
