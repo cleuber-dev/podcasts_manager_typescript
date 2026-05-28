@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start_dev": "tsx --env-file=.env src/index.ts",
-    "start_watch": "tsx --env-file=.env watch src/index.ts",
+    "start_watch": "tsx watch --env-file=.env src/index.ts",
     "dist": "tsup src",
     "start_dist": "npm run dist && --env-file=.env node/index.js"
   },

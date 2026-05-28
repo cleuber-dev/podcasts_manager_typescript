@@ -1,10 +1,13 @@
 import { IncomingMessage, ServerResponse } from "node:http";
+import {service_list_episodes} from '../services/list_episodes_service.js'
 
 
 // Criando o Controller
 export const list_episodes = async (req: IncomingMessage, res: ServerResponse) =>{
+
+    const content = await service_list_episodes()
+
     res.writeHead(200, {"Content-Type":"application/json"})
-    res.end({
-        name: "cleuber"
-    })
+    res.end (JSON.stringify(content)
+    )
 }
