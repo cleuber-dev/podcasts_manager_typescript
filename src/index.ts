@@ -1,12 +1,18 @@
 import * as http from 'node:http'
-import {list_episodes} from './controllers/podscasts_controller.js'
+import {filter_episodes, list_episodes} from './controllers/podscasts_controller.js'
 
 // Criando o Server
 const server = http.createServer(
     async (req: http.IncomingMessage, res: http.ServerResponse) =>{
-        if(req.method === 'GET'){
+
+        if(req.method === 'GET' && req.url === "/api/list"){
             await list_episodes(req,res)
         }
+
+        if(req.method === 'GET' && req.url === "/api/episode"){
+            await filter_episodes(req, res)
+        }
+
     })
 
 // Criando a Port
