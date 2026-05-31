@@ -14,7 +14,9 @@ export const list_episodes = async (req: IncomingMessage, res: ServerResponse) =
 
 export const filter_episodes = async (req: IncomingMessage, res: ServerResponse) =>{
 
-    const content = await filter_list_episodes("flow")
+    const query_string = req.url?.split("?pod=")[1] || ""
+
+    const content = await filter_list_episodes(query_string)
 
     res.writeHead(200, {"Content-Type":"application/json"})
     res.end (JSON.stringify(content))

@@ -5,11 +5,13 @@ import {filter_episodes, list_episodes} from './controllers/podscasts_controller
 const server = http.createServer(
     async (req: http.IncomingMessage, res: http.ServerResponse) =>{
 
-        if(req.method === 'GET' && req.url === "/api/list"){
+        const [base_url, querey_string] = req.url?.split("?") ?? ["", ""]
+
+        if(req.method === 'GET' && base_url === "/api/list"){
             await list_episodes(req,res)
         }
 
-        if(req.method === 'GET' && req.url === "/api/episode"){
+        if(req.method === 'GET' && base_url === "/api/episode"){
             await filter_episodes(req, res)
         }
 
