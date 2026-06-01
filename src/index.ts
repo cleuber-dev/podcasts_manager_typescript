@@ -1,5 +1,7 @@
 import * as http from 'node:http'
 import {filter_episodes, list_episodes} from './controllers/podscasts_controller.js'
+import { Routes } from './routes/podcasts_route.js'
+import { HttpMethod } from './utilities/podcasts_http_method.js'
 
 // Criando o Server
 const server = http.createServer(
@@ -7,11 +9,11 @@ const server = http.createServer(
 
         const [base_url, querey_string] = req.url?.split("?") ?? ["", ""]
 
-        if(req.method === 'GET' && base_url === "/api/list"){
+        if(req.method === HttpMethod.GET && base_url === Routes.LIST){
             await list_episodes(req,res)
         }
 
-        if(req.method === 'GET' && base_url === "/api/episode"){
+        if(req.method === HttpMethod.GET && base_url === Routes.EPISODE){
             await filter_episodes(req, res)
         }
 
