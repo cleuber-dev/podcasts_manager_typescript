@@ -1,4 +1,4 @@
-# 🎙️ Geraenciador de Podcast 
+# 🎙️ Gerenciador de Podcasts 
 
 Uma aplicação inspirada na experiência de navegação da Netflix para organizar e disponibilizar episódios de podcasts em vídeo, agrupados por categorias.
 
